@@ -1,6 +1,7 @@
 from typing import Literal
 
 import httpx
+from httpx_retries import Retry, RetryTransport
 
 from anbimapy.apis.cri_cra import CriCra
 from anbimapy.apis.debentures import Debentures
@@ -31,6 +32,11 @@ class Anbima(httpx.Client):
             base_url=f"https://{host}/feed",
             timeout=30,
             auth=auth,
+            transport=RetryTransport(
+                retry=Retry(
+                    backoff_factor=0.5,
+                ),
+            ),
         )
 
         self.cri_cra = CriCra(self)

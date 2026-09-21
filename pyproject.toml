@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.9"
 dependencies = [
     "httpx>=0.22",
+    "httpx-retries>=0.4.5",
     "typing-extensions>=4.13.2",
 ]
 
