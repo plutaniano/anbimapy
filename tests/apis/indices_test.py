@@ -2,7 +2,7 @@ import datetime as dt
 
 from anbimapy import Anbima
 
-d = dt.datetime(2024, 10, 10, tzinfo=dt.UTC).date()
+d = dt.datetime(2024, 10, 10, tzinfo=dt.timezone.utc).date()
 
 
 def test_pu_intradiario(anbima: Anbima) -> None:

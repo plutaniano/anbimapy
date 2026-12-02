@@ -1,5 +1,5 @@
 import datetime as dt
-from typing import TYPE_CHECKING, Iterable, List, TypedDict
+from typing import TYPE_CHECKING, Any, Iterable, List, TypedDict
 
 from typing_extensions import NotRequired
 
@@ -28,7 +28,7 @@ class LetrasFinanceiras:
     def __init__(self, http: "Anbima") -> None:
         self.http = http
 
-    def matrizes_vertices_emissor(self, data: dt.date, tipo_lf: Iterable[str] = ()) -> ...:
+    def matrizes_vertices_emissor(self, data: dt.date, tipo_lf: Iterable[str] = ()) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/letras-financeiras/matrizes-vertices-emissor",
             params={

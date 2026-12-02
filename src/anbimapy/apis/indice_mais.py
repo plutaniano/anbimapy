@@ -1,5 +1,5 @@
 import datetime as dt
-from typing import TYPE_CHECKING, List, TypedDict
+from typing import TYPE_CHECKING, Any, List, TypedDict
 
 from typing_extensions import NotRequired
 
@@ -53,7 +53,7 @@ class ResultadosMais:
     def __init__(self, http: "Anbima") -> None:
         self.http = http
 
-    def ida(self, data: dt.date) -> ...:
+    def ida(self, data: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/resultados-ida",
             params={
@@ -63,7 +63,7 @@ class ResultadosMais:
         response.raise_for_status()
         return response.json()
 
-    def idka(self, data: dt.date) -> ...:
+    def idka(self, data: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/resultados-idka",
             params={
@@ -73,7 +73,7 @@ class ResultadosMais:
         response.raise_for_status()
         return response.json()
 
-    def ihfa(self, data: dt.date) -> ...:
+    def ihfa(self, data: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v2/indices-mais/resultados-ihfa",
             params={
@@ -93,7 +93,7 @@ class ResultadosMais:
         response.raise_for_status()
         return response.json()
 
-    def ima_intradiarios(self, data: dt.date) -> ...:
+    def ima_intradiarios(self, data: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/resultados-intradiarios-ima",
             params={
@@ -108,7 +108,7 @@ class CarteirasMais:
     def __init__(self, http: "Anbima") -> None:
         self.http = http
 
-    def ida_previa(self, month: dt.date) -> ...:
+    def ida_previa(self, month: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/previa-carteira-teorica-ida",
             params={
@@ -119,7 +119,7 @@ class CarteirasMais:
         response.raise_for_status()
         return response.json()
 
-    def ida(self, month: dt.date) -> ...:
+    def ida(self, month: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/carteira-teorica-ida",
             params={
@@ -130,7 +130,7 @@ class CarteirasMais:
         response.raise_for_status()
         return response.json()
 
-    def ihfa(self, month: dt.date) -> ...:
+    def ihfa(self, month: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v2/indices-mais/carteira-teorica-ihfa",
             params={
@@ -141,7 +141,7 @@ class CarteirasMais:
         response.raise_for_status()
         return response.json()
 
-    def ima(self, month: dt.date) -> ...:
+    def ima(self, month: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/carteira-teorica-ima",
             params={
@@ -152,7 +152,7 @@ class CarteirasMais:
         response.raise_for_status()
         return response.json()
 
-    def ima_previa(self, month: dt.date) -> ...:
+    def ima_previa(self, month: dt.date) -> Any:
         response = self.http.get(
             url="/precos-indices/v1/indices-mais/previa-carteira-teorica-ima",
             params={
